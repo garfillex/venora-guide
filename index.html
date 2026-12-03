@@ -1,0 +1,563 @@
+<title>Panduan Venora Sports</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+/* Layout: hero with real screenshots on three devices → pilih aplikasi → penjelajah menu (daftar kiri; screenshot asli + cara pakai kanan) → mulai, keamanan, paket, FAQ. */
+:root{
+  --bg:#F1F5F9; --surface:#FFFFFF; --sunk:#F8FAFC; --fg:#18181B; --muted:#52525B; --line:#E2E8F0;
+  --primary:#2563EB; --primary-soft:#EFF6FF; --on-primary:#FFFFFF;
+  --lime:#A3E635; --lime-ink:#1A2E05;
+  --ok:#16A34A; --warn:#B45309; --warn-soft:#FEF3C7;
+  --hero-bg:#1E3A8A; --hero-fg:#F8FAFC; --hero-muted:#BFDBFE;
+  --bezel:#18181B; --shadow:0 18px 40px -22px rgba(15,23,42,.45);
+  --font:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0B1120; --surface:#111A2E; --sunk:#0E1628; --fg:#E2E8F0; --muted:#94A3B8; --line:#1E293B;
+  --primary:#60A5FA; --primary-soft:#172554; --on-primary:#0B1120;
+  --ok:#4ADE80; --warn:#FBBF24; --warn-soft:#422006;
+  --hero-bg:#0F1E4A; --hero-fg:#F8FAFC; --hero-muted:#93C5FD; --bezel:#000; --shadow:0 18px 40px -22px rgba(0,0,0,.8); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0B1120; --surface:#111A2E; --sunk:#0E1628; --fg:#E2E8F0; --muted:#94A3B8; --line:#1E293B;
+  --primary:#60A5FA; --primary-soft:#172554; --on-primary:#0B1120;
+  --ok:#4ADE80; --warn:#FBBF24; --warn-soft:#422006;
+  --hero-bg:#0F1E4A; --hero-fg:#F8FAFC; --hero-muted:#93C5FD; --bezel:#000; --shadow:0 18px 40px -22px rgba(0,0,0,.8); color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:17px;line-height:1.6;margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{line-height:1.2;text-wrap:balance;margin:0}
+h2{font-size:clamp(1.55rem,3.2vw,2.2rem);font-weight:800;letter-spacing:-.02em}
+h3{font-size:1.12rem;font-weight:700}
+p{margin:0}
+img{max-width:100%;height:auto;display:block}
+.eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--primary)}
+:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+button{font:inherit;color:inherit}
+
+/* device frames */
+.browser{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:var(--shadow)}
+.browser .bar{display:flex;align-items:center;gap:6px;padding:8px 12px;border-bottom:1px solid var(--line);background:var(--sunk)}
+.browser .bar i{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.browser .bar span{margin-left:8px;font-size:.75rem;color:var(--muted);font-family:var(--mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tablet{background:var(--bezel);border-radius:22px;padding:12px;box-shadow:var(--shadow)}
+.tablet img{border-radius:10px}
+.phone{background:var(--bezel);border-radius:34px;padding:10px;box-shadow:var(--shadow);width:100%;max-width:300px;margin-inline:auto}
+.phone img{border-radius:26px}
+.zoom{cursor:zoom-in;border:0;padding:0;background:none;display:block;width:100%}
+
+/* hero */
+.hero{background:var(--hero-bg);color:var(--hero-fg);margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 3rem);padding-bottom:3.5rem;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1fr 1.25fr;gap:40px;align-items:center}
+.hero-grid > *{min-width:0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.05rem;margin-bottom:24px}
+.brand i{width:30px;height:30px;border-radius:8px;background:var(--lime);display:grid;place-items:center;color:var(--lime-ink);font-style:normal;font-weight:800}
+.hero h1{font-size:clamp(2rem,4.4vw,3rem);font-weight:800;letter-spacing:-.03em}
+.hero h1 em{font-style:normal;color:var(--lime)}
+.hero p{color:var(--hero-muted);font-size:1.1rem;margin-top:16px;max-width:34em}
+.howto{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.howto span{background:rgba(255,255,255,.1);border-radius:10px;padding:8px 14px;font-size:.92rem;font-weight:600}
+.howto b{color:var(--lime)}
+.stage{position:relative;padding-bottom:40px}
+.stage .browser{--line:#334155;--sunk:#0F172A;--surface:#0F172A;--muted:#94A3B8}
+.stage .tablet{position:absolute;width:52%;left:-8%;bottom:-10px}
+.stage .phone{position:absolute;width:24%;max-width:170px;right:-2%;bottom:-24px;border-radius:24px;padding:6px}
+.stage .phone img{border-radius:18px;aspect-ratio:390/700;object-fit:cover;object-position:top}
+
+section{padding-block:64px}
+section + section{border-top:1px solid var(--line)}
+.sec-head{display:grid;gap:10px;max-width:46em;margin-bottom:30px}
+.sec-head p{color:var(--muted);font-size:1.06rem}
+
+/* app picker */
+.apps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.app{background:var(--surface);border:2px solid var(--line);border-radius:16px;padding:20px;display:grid;gap:8px;text-align:left;cursor:pointer;align-content:start}
+.app:hover{border-color:var(--primary)}
+.app[aria-pressed="true"]{border-color:var(--primary);background:var(--primary-soft)}
+.app .who{font-size:.8rem;font-weight:700;color:var(--muted)}
+.app h3{font-size:1.2rem}
+.app p{color:var(--muted);font-size:.95rem}
+.app .dev{font-size:.8rem;font-weight:700;color:var(--primary)}
+
+/* explorer */
+.explorer{margin-top:22px;display:grid;grid-template-columns:250px 1fr;gap:18px;align-items:start}
+.explorer > *{min-width:0}
+.mlist{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:10px;display:grid;gap:2px;position:sticky;top:calc(env(safe-area-inset-top,0px) + 16px)}
+.mlist .g{font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:10px 10px 4px}
+.mitem{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;padding:9px 10px;border-radius:10px;cursor:pointer;font-weight:600;font-size:.95rem}
+.mitem:hover{background:var(--sunk)}
+.mitem[aria-current="true"]{background:var(--primary);color:var(--on-primary)}
+.mitem svg{width:18px;height:18px;flex:none}
+.mitem .badge{margin-left:auto}
+
+.detail{background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.d-top{padding:24px 26px 18px;display:grid;gap:8px}
+.d-crumb{font-size:.85rem;color:var(--muted);font-weight:600}
+.d-title{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.d-title .ic{width:42px;height:42px;border-radius:12px;background:var(--primary-soft);color:var(--primary);display:grid;place-items:center}
+.d-title .ic svg{width:22px;height:22px}
+.d-title h3{font-size:1.5rem}
+.d-what{font-size:1.1rem}
+.badge{font-size:.7rem;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--lime);color:var(--lime-ink);white-space:nowrap}
+.badge.own{background:var(--primary-soft);color:var(--primary)}
+
+.shots{background:var(--sunk);border-block:1px solid var(--line);padding:22px 26px;display:grid;gap:14px}
+.shots.split{grid-template-columns:minmax(0,320px) 1fr;align-items:start;gap:26px}
+.shot-frame{min-width:0}
+.shot-frame .tall{max-height:620px;overflow:auto}
+.cap{font-size:.88rem;color:var(--muted)}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap}
+.thumbs button{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;font-size:.85rem;font-weight:600;cursor:pointer}
+.thumbs button[aria-pressed="true"]{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}
+
+.d-body{display:grid;grid-template-columns:1.3fr 1fr;gap:0}
+.d-body > div{padding:22px 26px;min-width:0}
+.d-body > div + div{border-left:1px solid var(--line)}
+.d-label{font-size:.75rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+ol.steps{margin:0;padding:0;list-style:none;display:grid;gap:12px;counter-reset:s}
+ol.steps li{display:grid;grid-template-columns:28px 1fr;gap:10px;counter-increment:s}
+ol.steps li::before{content:counter(s);width:28px;height:28px;border-radius:50%;background:var(--primary);color:var(--on-primary);font-weight:800;font-size:.85rem;display:grid;place-items:center}
+.tip{background:var(--warn-soft);border-radius:12px;padding:14px 16px;display:grid;gap:4px;font-size:.96rem}
+.tip b{color:var(--warn)}
+.d-nav{display:flex;justify-content:space-between;gap:10px;padding:14px 26px;border-top:1px solid var(--line);background:var(--sunk)}
+.d-nav button{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 14px;font-weight:700;cursor:pointer;font-size:.9rem;max-width:48%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.d-nav button:hover{border-color:var(--primary);color:var(--primary)}
+.d-nav button:disabled{visibility:hidden}
+
+/* start */
+.start{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.start div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;gap:6px;align-content:start}
+.start .n{font-family:var(--mono);font-weight:600;color:var(--primary);font-size:.85rem}
+.start p{color:var(--muted);font-size:.95rem}
+.start-shots{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:26px;align-items:start}
+.start-shots figure{margin:0;display:grid;gap:10px;min-width:0}
+.start-shots figcaption{font-size:.9rem;color:var(--muted)}
+
+.guard{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.guard div{border-top:3px solid var(--primary);padding-top:12px;display:grid;gap:6px;align-content:start}
+.guard p{color:var(--muted);font-size:.95rem}
+
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.plan{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px;display:grid;gap:12px;align-content:start}
+.plan.hi{border:2px solid var(--primary)}
+.plan ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.plan li{display:grid;grid-template-columns:20px 1fr;gap:8px;font-size:.97rem}
+.plan li::before{content:"✓";color:var(--ok);font-weight:800}
+.plan li.no{color:var(--muted)}
+.plan li.no::before{content:"–";color:var(--muted)}
+.pilot{margin-top:18px;background:var(--hero-bg);color:var(--hero-fg);border-radius:18px;padding:22px 26px;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
+.pilot p{color:var(--hero-muted);margin-top:4px}
+.pilot .big{font-family:var(--mono);font-size:2.3rem;font-weight:600;color:var(--lime);line-height:1}
+
+.faq{display:grid;gap:10px;max-width:820px}
+details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 20px}
+summary{font-weight:700;cursor:pointer}
+details p{color:var(--muted);margin-top:10px}
+footer{padding-block:36px;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line)}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:50;background:rgba(2,6,23,.88);display:grid;place-items:center;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));cursor:zoom-out}
+.lb[hidden]{display:none}
+.lb img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:8px}
+.lb button{position:absolute;top:calc(env(safe-area-inset-top,0px) + 12px);right:calc(env(safe-area-inset-right,0px) + 12px);background:#fff;color:#18181B;border:0;border-radius:999px;padding:8px 14px;font-weight:700;cursor:pointer}
+
+@media (max-width:980px){
+  .hero-grid{grid-template-columns:1fr}
+  .stage{max-width:640px;margin-inline:auto;width:100%}
+  .stage .tablet{left:-2%}
+}
+@media (max-width:900px){
+  .explorer{grid-template-columns:1fr}
+  .mlist{position:static;display:flex;overflow-x:auto;gap:6px;padding:8px}
+  .mlist .g{display:none}
+  .mitem{white-space:nowrap;width:auto;background:var(--sunk)}
+  .d-body,.shots.split{grid-template-columns:1fr}
+  .d-body > div + div{border-left:0;border-top:1px solid var(--line)}
+  .start{grid-template-columns:1fr 1fr}
+  .guard{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  .apps,.plans,.guard,.start,.start-shots{grid-template-columns:1fr}
+  section{padding-block:48px}
+  .d-top,.d-body > div,.d-nav,.shots{padding-left:16px;padding-right:16px}
+  .stage{padding-bottom:20px}
+  .stage .tablet{position:static;width:80%;margin:-30px 0 0 -4%}
+  .stage .phone{width:30%}
+}
+@media (prefers-reduced-motion:no-preference){.detail.swap{animation:fade .25s ease}@keyframes fade{from{opacity:.4;transform:translateY(4px)}}}
+</style>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="brand"><i>V</i>Venora Sports</div>
+      <h1>Panduan pakai Venora, <em>menu demi menu.</em></h1>
+      <p>Venora mengurus booking lapangan, pembayaran, kasir, stok, dan laporan venue olahraga Anda dalam satu sistem. Semua gambar di halaman ini adalah tampilan asli aplikasinya.</p>
+      <div class="howto">
+        <span><b>1</b> Pilih aplikasinya</span>
+        <span><b>2</b> Klik menu yang ingin dilihat</span>
+        <span><b>3</b> Lihat layarnya & cara pakainya</span>
+      </div>
+    </div>
+    <div class="stage" aria-label="Tampilan Venora di laptop, tablet, dan HP">
+      <div class="browser"><div class="bar"><i></i><i></i><i></i><span>Backoffice · Dashboard</span></div><img src="img/owner-dashboard.jpg" alt="Dashboard Backoffice Venora" width="1440" height="900"></div>
+      <div class="tablet"><img src="img/kasir-jadwal.jpg" alt="Jadwal di tablet kasir" width="1600" height="1125"></div>
+      <div class="phone"><img src="img/player-venue.jpg" alt="Halaman booking di HP" width="780" height="1688"></div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="menu"><div class="wrap">
+  <div class="sec-head">
+    <span class="eyebrow">Jelajahi menu</span>
+    <h2>Siapa yang memakai aplikasi ini?</h2>
+    <p>Venora punya tiga aplikasi untuk tiga jenis pengguna. Semuanya memakai data yang sama, jadi booking yang masuk dari HP pelanggan langsung muncul di tablet kasir dan Backoffice.</p>
+  </div>
+
+  <div class="apps" role="group" aria-label="Pilih aplikasi">
+    <button class="app" data-app="owner" aria-pressed="true">
+      <span class="who">Untuk pemilik & admin</span>
+      <h3>Backoffice</h3>
+      <p>Pusat kendali venue: jadwal, pembayaran, member, stok, laporan, dan pengaturan.</p>
+      <span class="dev">Dibuka di laptop atau HP</span>
+    </button>
+    <button class="app" data-app="kasir" aria-pressed="false">
+      <span class="who">Untuk kasir di meja depan</span>
+      <h3>Venora Kasir</h3>
+      <p>Layani walk-in, check-in pemain, jual minuman, sewa alat, cetak struk, dan tutup shift.</p>
+      <span class="dev">Dipasang di tablet Android</span>
+    </button>
+    <button class="app" data-app="player" aria-pressed="false">
+      <span class="who">Untuk pelanggan Anda</span>
+      <h3>Halaman Booking</h3>
+      <p>Pelanggan pesan lapangan dan bayar sendiri lewat link. Tidak perlu install aplikasi.</p>
+      <span class="dev">Dibuka dari browser HP</span>
+    </button>
+  </div>
+
+  <div class="explorer">
+    <nav class="mlist" id="mlist" aria-label="Daftar menu"></nav>
+    <article class="detail" id="detail" aria-live="polite"></article>
+  </div>
+</div></section>
+
+<section id="mulai"><div class="wrap">
+  <div class="sec-head">
+    <span class="eyebrow">Mulai</span>
+    <h2>Siap terima booking dalam satu hari</h2>
+    <p>Setelah daftar, Dashboard menampilkan daftar langkah setup supaya tidak ada yang terlewat.</p>
+  </div>
+  <div class="start">
+    <div><span class="n">Langkah 1</span><h3>Daftar pakai WhatsApp</h3><p>Masukkan nomor WhatsApp dan kode OTP. Tidak ada password.</p></div>
+    <div><span class="n">Langkah 2</span><h3>Isi venue & lapangan</h3><p>Nama venue, cabang olahraga, jumlah lapangan, harga, dan jam buka.</p></div>
+    <div><span class="n">Langkah 3</span><h3>Pasang QRIS</h3><p>Unggah foto QRIS venue supaya pelanggan bisa bayar online.</p></div>
+    <div><span class="n">Langkah 4</span><h3>Undang staf & sambungkan tablet</h3><p>Undang admin dan kasir, lalu pasangkan tablet dengan kode 6 digit.</p></div>
+  </div>
+  <div class="start-shots">
+    <figure>
+      <button class="zoom" data-src="img/owner-masuk.jpg"><div class="browser"><div class="bar"><i></i><i></i><i></i><span>Backoffice · Masuk</span></div><img src="img/owner-masuk.jpg" alt="Halaman masuk Backoffice" loading="lazy" width="1440" height="900"></div></button>
+      <figcaption>Pemilik dan admin masuk ke Backoffice cukup dengan nomor WhatsApp.</figcaption>
+    </figure>
+    <figure>
+      <button class="zoom" data-src="img/kasir-onboarding.jpg"><div class="tablet"><img src="img/kasir-onboarding.jpg" alt="Pendaftaran tablet kasir" loading="lazy" width="1600" height="1125"></div></button>
+      <figcaption>Tablet kasir bisa didaftarkan langsung oleh pemilik, atau disambungkan dengan kode dari Backoffice.</figcaption>
+    </figure>
+  </div>
+</div></section>
+
+<section id="aman"><div class="wrap">
+  <div class="sec-head">
+    <span class="eyebrow">Kenapa pemilik merasa tenang</span>
+    <h2>Uang venue tercatat dan bisa ditelusuri</h2>
+  </div>
+  <div class="guard">
+    <div><h3>Tindakan penting wajib beralasan</h3><p>Batal, pindah jadwal, void, tolak bayar, dan kas keluar harus diberi alasan, lalu tercatat di Feed Aktivitas.</p></div>
+    <div><h3>PIN pengelola untuk hal besar</h3><p>Diskon, void, dan kas keluar di atas batas butuh persetujuan PIN pengelola.</p></div>
+    <div><h3>Tidak ada booking ganda</h3><p>Slot dikunci 15 menit saat pelanggan membayar, dan jadwal selalu sama di semua layar.</p></div>
+    <div><h3>Uang langsung ke rekening Anda</h3><p>Pelanggan bayar ke QRIS venue Anda sendiri. Tanpa potongan per transaksi.</p></div>
+    <div><h3>Hanya tablet terdaftar</h3><p>Kasir hanya bisa masuk dari tablet yang dipasangkan pemilik, dan aksesnya bisa dicabut kapan saja.</p></div>
+    <div><h3>Data tetap milik Anda</h3><p>Data dan ekspor laporan tetap bisa diakses walau langganan berakhir.</p></div>
+  </div>
+</div></section>
+
+<section id="paket"><div class="wrap">
+  <div class="sec-head">
+    <span class="eyebrow">Paket</span>
+    <h2>Pilih sesuai ukuran venue</h2>
+    <p>Harga paket dikonfirmasi langsung oleh tim Venora.</p>
+  </div>
+  <div class="plans">
+    <div class="plan">
+      <span class="eyebrow">Basic</span>
+      <h3>Untuk venue yang baru mulai</h3>
+      <ul>
+        <li>Sampai 3 lapangan</li>
+        <li>Booking online, bayar penuh via QRIS</li>
+        <li>Backoffice & aplikasi kasir tablet</li>
+        <li>Produk, stok, alat sewa, shift & kas</li>
+        <li>Laporan harian & Feed Aktivitas</li>
+        <li class="no">DP 50% untuk booking online</li>
+        <li class="no">Member jadwal rutin</li>
+        <li class="no">Ekspor laporan ke CSV</li>
+      </ul>
+    </div>
+    <div class="plan hi">
+      <span class="eyebrow">Medium</span>
+      <h3>Untuk venue yang sedang tumbuh</h3>
+      <ul>
+        <li>Sampai 8 lapangan</li>
+        <li>Semua fitur Basic</li>
+        <li>DP 50% untuk booking online</li>
+        <li>Member jadwal rutin + tagihan otomatis</li>
+        <li>Ekspor laporan ke CSV</li>
+      </ul>
+    </div>
+  </div>
+  <div class="pilot">
+    <div><h3>Program Pilot</h3><p>Venue baru langsung dapat semua fitur paket Medium, gratis.</p></div>
+    <div class="big">60 hari</div>
+  </div>
+</div></section>
+
+<section id="faq"><div class="wrap">
+  <div class="sec-head"><span class="eyebrow">Tanya jawab</span><h2>Pertanyaan yang sering muncul</h2></div>
+  <div class="faq">
+    <details open><summary>Apakah pelanggan harus install aplikasi?</summary><p>Tidak. Cukup buka link booking venue dari browser HP, isi nama dan nomor WhatsApp.</p></details>
+    <details><summary>Ke mana uang pembayaran pelanggan masuk?</summary><p>Langsung ke QRIS milik venue Anda. Admin atau kasir mencocokkan bukti transfer dengan aplikasi merchant QRIS sebelum menyetujui booking.</p></details>
+    <details><summary>Perangkat apa yang dibutuhkan?</summary><p>Laptop atau HP untuk pemilik dan admin, tablet Android untuk kasir, dan printer thermal Bluetooth 58 mm atau 80 mm (opsional) untuk struk.</p></details>
+    <details><summary>Bagaimana kalau internet di venue putus?</summary><p>Muncul penanda offline, dan perubahan ditahan sampai koneksi kembali supaya tidak ada jadwal bentrok.</p></details>
+    <details><summary>Saya juga terima booking dari AYO atau Gelora. Bisa digabung?</summary><p>Bisa. Kasir memblokir slot tersebut sebagai booking marketplace, jadi pelanggan online tidak bisa mengambil jam yang sama.</p></details>
+    <details><summary>Bisa kelola lebih dari satu venue?</summary><p>Bisa. Satu akun pemilik dapat mengelola beberapa bisnis dan venue.</p></details>
+    <details><summary>Apa yang terjadi setelah masa Pilot selesai?</summary><p>Anda diingatkan 7 hari sebelumnya dan bisa memperpanjang lewat WhatsApp tim Venora. Jika belum diperpanjang, booking online dijeda, kasir masih bisa dipakai 7 hari, dan data tetap aman.</p></details>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">Venora Sports · Panduan pengguna untuk calon mitra venue · Desember 2026 · Data pada screenshot adalah contoh dari venue demo.</div></footer>
+
+<div class="lb" id="lb" hidden><img id="lb-img" alt=""><button type="button" id="lb-close">Tutup</button></div>
+
+<script>
+(function(){
+const I = {
+  home:'<path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+  cal:'<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/>',
+  check:'<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>',
+  undo:'<path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/>',
+  list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',
+  users:'<circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3-6 7-6s7 2.5 7 6"/><path d="M16 4a3.5 3.5 0 0 1 0 7M22 20c0-3-2-5-5-5.7"/>',
+  box:'<path d="m21 8-9-5-9 5 9 5z"/><path d="M3 8v8l9 5 9-5V8M12 13v8"/>',
+  racket:'<ellipse cx="9" cy="9" rx="6" ry="6"/><path d="m13 13 8 8"/>',
+  cash:'<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/>',
+  chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+  feed:'<path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/>',
+  gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>',
+  tag:'<path d="M20 12 12 20l-9-9V3h8z"/><circle cx="7.5" cy="7.5" r="1.5"/>',
+  qr:'<rect x="4" y="4" width="6" height="6"/><rect x="14" y="4" width="6" height="6"/><rect x="4" y="14" width="6" height="6"/><path d="M14 14h2v2h-2zM18 18h2v2h-2z"/>',
+  staff:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',
+  star:'<path d="m12 3 2.7 5.6 6.3.9-4.5 4.4 1 6.1-5.5-2.9L6.5 20l1-6.1L3 9.5l6.3-.9z"/>',
+  lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+  bill:'<path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/><path d="M9 7h6M9 11h6M9 15h4"/>',
+  cart:'<circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l3 12h11l2-8H6"/>',
+  print:'<path d="M6 9V2h12v7M6 18H4v-7h16v7h-2M6 14h12v8H6z"/>',
+  form:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',
+  pay:'<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/>'
+};
+const svg = k => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+I[k]+'</svg>';
+
+/* shots: [file, caption, tall?] */
+const APPS = {
+  owner:{ name:'Backoffice', frame:'browser', menus:[
+    {g:'Utama',n:'Dashboard',ic:'home',shots:[['owner-dashboard','Dashboard menampilkan pendapatan, okupansi, kas laci, dan hal yang perlu ditindaklanjuti.']],
+     what:'Ringkasan kondisi venue hari ini dalam satu layar.',
+     steps:['Buka Backoffice. Dashboard tampil pertama kali.','Lihat kartu atas: <b>Pendapatan</b>, <b>Okupansi</b>, <b>QRIS masuk</b>, <b>Tunai diharapkan</b>, dan <b>Piutang</b>.','Cek <b>Pendapatan per kanal</b> untuk tahu porsi walk-in, booking WA, booking web, dan kantin.','Di kotak <b>Perlu perhatian</b>, klik <b>Cek</b> atau <b>Proses</b> untuk langsung menuju menu terkait.'],
+     tip:'Dashboard juga bisa dibuka dari HP, jadi pemilik bisa memantau venue dari rumah.'},
+    {g:'Utama',n:'Jadwal',ic:'cal',shots:[['owner-jadwal','Jadwal satu hari penuh untuk semua lapangan, dengan warna per status.',true]],
+     what:'Melihat semua lapangan dan jam dalam satu tabel berwarna.',
+     steps:['Pilih tanggal dengan tombol panah di atas.','Setiap kotak adalah satu lapangan di satu jam.','Warna menunjukkan status: hijau lunas, kuning DP atau belum bayar, oranye menunggu verifikasi, ungu marketplace.','Klik kotak <b>+</b> untuk membuat booking, atau klik booking untuk melihat rinciannya.'],
+     tip:'Jadwal ini sama persis dengan yang dilihat kasir dan pelanggan, dan berubah sendiri dalam hitungan detik.'},
+    {g:'Utama',n:'Verifikasi Pembayaran',ic:'check',shots:[['owner-verifikasi','Bukti transfer tampil di samping nominal yang harus dicocokkan.']],
+     what:'Mengecek bukti transfer pelanggan sebelum booking dikonfirmasi.',
+     steps:['Buka menu ini. Antrean diurutkan dari jam main yang paling dekat.','Klik satu baris untuk melihat foto bukti transfer di panel kanan.','Cocokkan nominal di aplikasi merchant QRIS Anda, lalu centang konfirmasi.','Klik <b>Verifikasi</b>, atau <b>Tolak</b> dengan menuliskan alasannya.'],
+     tip:'Setiap nominal punya 3 digit unik di belakang (misalnya Rp500.118), jadi mudah dicocokkan dengan mutasi QRIS.'},
+    {g:'Utama',n:'Perlu Refund',ic:'undo',shots:[['owner-refund','Rincian refund lengkap dengan nominal dan rekening tujuan.']],
+     what:'Daftar uang yang harus dikembalikan ke pelanggan.',
+     steps:['Klik nama pelanggan di daftar.','Lihat nominal refund dan rekening tujuannya.','Transfer dari rekening venue, lalu unggah bukti transfer.','Centang konfirmasi dan simpan. Pelanggan mendapat kabar otomatis.'],
+     tip:'Besar refund dihitung otomatis dari aturan pembatalan yang Anda atur, jadi tidak perlu debat dengan pelanggan.'},
+    {g:'Utama',n:'Booking',ic:'list',shots:[['owner-booking','Semua booking dengan sumber, total bayar, dan status.']],
+     what:'Mencari dan melihat riwayat semua booking.',
+     steps:['Gunakan tab di atas: Semua, Menunggu bayar, Menunggu verifikasi, Lunas, DP, Batal.','Cari dengan kode booking, nama, atau nomor WhatsApp.','Saring berdasarkan tanggal atau sumber (web, WhatsApp, walk-in, marketplace).','Klik <b>Detail</b> untuk melihat riwayat lengkap dan pembayaran.'],
+     tip:'Data booking bisa diekspor ke CSV untuk dibuka di Excel.'},
+    {g:'Utama',n:'Member',ic:'users',badge:'Medium',shots:[['owner-member','Member dengan jadwal rutin mingguan dan tagihannya.']],
+     what:'Mengatur pelanggan tetap yang main di jam yang sama setiap minggu.',
+     steps:['Klik <b>Tambah member</b>, isi nama dan nomor WhatsApp.','Klik <b>Jadwal rutin</b>: pilih hari, jam, lapangan, dan berapa minggu.','Sistem menunjukkan dulu apakah ada jadwal yang bentrok sebelum disimpan.','Klik <b>Buat tagihan</b>. Link tagihan dikirim ke WhatsApp member.'],
+     tip:'Kalau tagihan tidak dibayar sampai batas waktu, slotnya otomatis dibuka untuk umum. Lapangan tidak kosong sia-sia.'},
+    {g:'Operasional',n:'Produk & Stok',ic:'box',shots:[['owner-produk','Daftar produk dengan harga jual dan sisa stok. Stok kritis diberi tanda merah.']],
+     what:'Mengelola barang jualan seperti minuman, snack, dan perlengkapan.',
+     steps:['Klik <b>+ Produk</b>, isi nama, kategori, dan harga jual.','Saat barang datang, klik <b>Stok masuk</b> pada produk tersebut.','Stok berkurang otomatis setiap kasir menjual.','Klik <b>Stok opname</b> berkala untuk mencocokkan dengan jumlah fisik.'],
+     tip:'Saat stok opname, setiap selisih wajib diberi alasan. Barang hilang jadi ketahuan.'},
+    {g:'Operasional',n:'Alat Sewa',ic:'racket',shots:[['owner-alat-sewa','Setiap unit alat sewa punya nomor dan status sendiri.']],
+     what:'Mengelola barang yang disewakan seperti bola, rompi, dan sepatu.',
+     steps:['Klik <b>+ Unit</b> atau tambah jenis alat, isi tarif sewa dan denda.','Setiap unit diberi nomor otomatis, misalnya BL-01 atau RP-02.','Pantau status tiap unit: tersedia, dipinjam, rusak, atau hilang.','Klik <b>Riwayat</b> untuk melihat siapa saja yang pernah menyewa unit itu.'],
+     tip:'Karena setiap unit bernomor, Anda tahu persis alat mana yang rusak dan siapa yang terakhir menyewanya.'},
+    {g:'Operasional',n:'Shift & Kas',ic:'cash',shots:[['owner-shift','Shift kasir yang sedang berjalan dan kas yang seharusnya ada di laci.']],
+     what:'Memeriksa uang tunai di laci kasir setiap pergantian shift.',
+     steps:['Lihat shift yang sedang terbuka dan kas yang diharapkan.','Buka tab <b>Riwayat shift</b> untuk melihat selisih kas tiap shift.','Baca alasan jika ada selisih, lalu tandai sudah ditinjau.','Buka tab <b>Kas keluar</b> untuk melihat semua pengeluaran dari laci.'],
+     tip:'Selisih kas langsung terlihat per shift, jadi tidak menumpuk sampai akhir bulan.'},
+    {g:'Laporan',n:'Laporan Harian',ic:'chart',shots:[['owner-laporan','Rekap pendapatan harian dan rekonsiliasi QRIS per transaksi.']],
+     what:'Rekap pendapatan setiap hari.',
+     steps:['Pilih tanggal di atas.','Lihat total pendapatan, jumlah booking, QRIS masuk, dan okupansi.','Cocokkan tabel <b>Rekonsiliasi QRIS</b> dengan mutasi rekening.','Klik <b>Ekspor CSV</b> untuk dibuka di Excel (paket Medium).'],
+     tip:'Tidak perlu lagi rekap manual dari buku tulis setiap malam.'},
+    {g:'Laporan',n:'Feed Aktivitas',ic:'feed',shots:[['owner-feed','Linimasa aktivitas staf dan indikator anti-curang di sisi kanan.']],
+     what:'Catatan semua tindakan penting yang dilakukan staf.',
+     steps:['Buka menu ini untuk melihat linimasa aktivitas.','Saring berdasarkan jenis: batal, void, refund, ubah harga, dan lainnya.','Setiap baris menampilkan pelaku, waktu, dan alasannya.','Perhatikan panel <b>Indikator anti-curang</b> untuk pola yang mencurigakan.'],
+     tip:'Pemilik bisa tahu semua yang terjadi di venue tanpa harus selalu ada di tempat.'},
+    {g:'Pengaturan',n:'Venue & lapangan',ic:'gear',shots:[['owner-venue','Profil venue, link booking, dan jam operasional.']],
+     what:'Mengatur profil venue, daftar lapangan, dan jam operasional.',
+     steps:['Isi nama, kota, alamat, dan nomor WhatsApp venue.','Salin <b>Link booking</b> untuk dibagikan ke pelanggan.','Atur jam buka untuk setiap hari dan tandai hari libur.','Kelola lapangan: indoor atau outdoor, aktif atau nonaktif.'],
+     tip:'Lapangan yang sedang diperbaiki bisa dinonaktifkan sementara tanpa dihapus.'},
+    {g:'Pengaturan',n:'Harga, DP & pembatalan',ic:'tag',shots:[['owner-harga','Harga reguler dan prime per lapangan, aturan booking, dan DP.']],
+     what:'Mengatur harga sewa dan aturan pembatalan.',
+     steps:['Klik <b>Ubah harga</b> untuk mengatur harga reguler dan jam prime tiap lapangan.','Atur batas booking online, misalnya paling cepat 60 menit sebelum main.','Aktifkan <b>DP 50%</b> jika ingin (paket Medium).','Atur tingkat refund, misalnya batal ≥24 jam dapat 100%, 6–24 jam 50%, kurang dari 6 jam 0%.'],
+     tip:'Aturan pembatalan dikunci saat pelanggan booking. Mengubah aturan tidak memengaruhi booking yang sudah ada.'},
+    {g:'Pengaturan',n:'Pembayaran QRIS',ic:'qr',shots:[['owner-qris','QRIS venue yang tampil di halaman bayar pelanggan.']],
+     what:'Memasang QRIS venue Anda di halaman booking.',
+     steps:['Unggah foto QRIS statis venue Anda.','Isi nama merchant sesuai yang tertera di QRIS.','Simpan. QRIS langsung tampil di halaman bayar pelanggan.'],
+     tip:'Sebelum QRIS dipasang, halaman booking hanya bisa dilihat dan menampilkan tombol WhatsApp.'},
+    {g:'Pengaturan',n:'Staf & perangkat',ic:'staff',badge:'Pemilik',own:true,shots:[['owner-staf','Daftar staf dengan perannya, dan tablet kasir yang terhubung.']],
+     what:'Mengundang staf dan mendaftarkan tablet kasir.',
+     steps:['Klik <b>Undang staf</b>, isi nama dan nomor WhatsApp, lalu pilih peran Admin atau Kasir.','Untuk kasir, atur apakah boleh memverifikasi pembayaran.','Klik <b>Hubungkan tablet baru</b>. Masukkan kode 6 digit yang muncul di tablet.','Nonaktifkan staf, reset PIN, atau cabut tablet kapan saja.'],
+     tip:'Jika tablet hilang, cabut aksesnya dari sini dan tablet itu langsung tidak bisa dipakai.'},
+    {g:'Pengaturan',n:'Kasir & kas',ic:'lock',shots:[['owner-kasir','Batas kas keluar dan siapa yang boleh memberi PIN persetujuan.']],
+     what:'Mengatur batas uang yang boleh dikeluarkan kasir.',
+     steps:['Tentukan batas kas keluar tanpa PIN pengelola, misalnya Rp200.000.','Tentukan nominal yang wajib disertai foto nota.','Atur batas total kas keluar per shift.','Pilih siapa yang boleh memberi PIN persetujuan.'],
+     tip:'Kasir tetap bisa membeli galon atau es batu dengan cepat, tapi pengeluaran besar butuh persetujuan Anda.'},
+    {g:'Pengaturan',n:'Paket & langganan',ic:'star',badge:'Pemilik',own:true,shots:[['owner-paket','Paket aktif, sisa masa berlaku, dan perbandingan fitur.']],
+     what:'Melihat paket yang sedang aktif dan sisa masa berlakunya.',
+     steps:['Lihat nama paket dan sisa hari.','Bandingkan fitur Basic dan Medium.','Klik <b>Lanjutkan via WhatsApp Venora</b> untuk perpanjang atau naik paket.'],
+     tip:'Pengingat muncul 7 hari sebelum masa paket berakhir.'}
+  ]},
+  kasir:{ name:'Venora Kasir', frame:'tablet', menus:[
+    {g:'Mulai kerja',n:'Masuk dengan PIN',ic:'lock',shots:[['kasir-pin','Kasir memilih namanya lalu memasukkan PIN 6 digit.']],
+     what:'Setiap kasir masuk ke tablet dengan PIN pribadinya.',
+     steps:['Pilih nama Anda di layar <b>Pilih kasir</b>.','Masukkan PIN 6 digit.','Kasir baru membuat PIN sendiri saat pertama kali masuk, dengan kode WhatsApp.'],
+     tip:'Tablet terkunci sendiri setelah 10 menit tidak dipakai, dan salah PIN 3 kali dikunci 15 menit.'},
+    {g:'Menu kasir',n:'Jadwal',ic:'cal',shots:[['kasir-jadwal','Jadwal semua lapangan di tablet kasir.'],['kasir-buat-booking','Ketuk slot kosong untuk membuat booking walk-in, booking WA, atau blokir slot.'],['kasir-detail-booking','Rincian booking dengan tombol check-in, terima pembayaran, dan pindah jadwal.']],
+     what:'Mengelola booking di meja depan.',
+     steps:['Ketuk slot kosong atau <b>+ Booking Walk-in</b>. Isi nama, pilih durasi, lalu <b>Buat booking</b>.','Pilih tab <b>Blokir slot</b> untuk booking dari AYO/Gelora atau saat lapangan ditutup.','Saat pemain datang, ketuk <b>Scan QR</b> atau buka booking dan ketuk <b>Check-in Tamu Sekarang</b>.','Gunakan <b>Terima Pembayaran</b>, <b>Pindah</b>, atau <b>Batalkan</b> dari rincian booking.'],
+     tip:'Setelah check-in, booking berubah jadi "sedang main" dan tagihan Open Bill dibuat otomatis.'},
+    {g:'Menu kasir',n:'Verifikasi',ic:'check',shots:[['owner-verifikasi','Layar verifikasi (contoh dari Backoffice). Kasir yang diberi izin melihat antrean yang sama di tablet.']],
+     what:'Kasir yang diberi izin bisa menyetujui bukti transfer langsung dari tablet.',
+     steps:['Buka daftar bukti transfer yang menunggu.','Cek nominal persis di aplikasi merchant QRIS.','Ketuk <b>Setujui</b> atau <b>Tolak</b>.'],
+     tip:'Hak verifikasi diberikan oleh pemilik per kasir di menu Staf & perangkat.'},
+    {g:'Menu kasir',n:'Open Bill',ic:'bill',shots:[['kasir-openbill','Tagihan berjalan: sewa lapangan, alat yang dipinjam, dan minuman.']],
+     what:'Tagihan berjalan untuk satu rombongan selama mereka main.',
+     steps:['Pilih booking yang sedang main.','Di tab <b>Sewa alat</b>, ketuk <b>Sewa</b> pada unit yang dipinjam.','Di tab <b>Kantin & minuman</b>, tambahkan pesanan lalu <b>Tambah ke tagihan</b>.','Saat selesai, ketuk <b>Kembalikan</b> untuk setiap alat, lalu <b>Checkout</b>.'],
+     tip:'Tagihan tetap terbuka walau shift kasir berganti, dan alat yang belum kembali diberi peringatan.'},
+    {g:'Menu kasir',n:'Jual',ic:'cart',shots:[['kasir-jual','Ketuk produk untuk menambah ke keranjang.'],['kasir-bayar','Bayar tunai dengan tombol nominal cepat dan hitung kembalian otomatis.']],
+     what:'Penjualan langsung tanpa booking, misalnya penonton beli minuman.',
+     steps:['Ketuk produk yang dibeli. Atur jumlah dengan tombol + dan −.','Pilih metode bayar: <b>Tunai</b> atau <b>QRIS</b>.','Ketuk <b>Bayar</b>, pilih <b>Uang pas</b> atau nominal uang yang diterima, lalu <b>Selesai</b>.','Atau ketuk <b>Masukkan ke tagihan</b> untuk menambahkannya ke Open Bill.'],
+     tip:'Stok di Backoffice langsung berkurang setiap ada penjualan, dan stok tipis diberi warna oranye.'},
+    {g:'Menu kasir',n:'Riwayat',ic:'print',shots:[['kasir-riwayat','Daftar transaksi shift ini dan rincian struknya.']],
+     what:'Melihat transaksi yang sudah terjadi dan mencetak ulang struk.',
+     steps:['Lihat ringkasan transaksi, tunai, QRIS, dan void di atas.','Ketuk transaksi untuk melihat struknya.','Ketuk <b>Cetak ulang</b> jika pelanggan minta struk lagi.','Jika ada kesalahan, ketuk <b>Minta void</b>. Pengelola menyetujui dengan PIN.'],
+     tip:'Void hanya bisa dengan persetujuan pengelola, dan setiap void tercatat di Feed Aktivitas.'},
+    {g:'Menu kasir',n:'Shift',ic:'cash',shots:[['kasir-shift','Rincian kas shift: modal awal, penjualan tunai, dan kas yang seharusnya.'],['kasir-buka-shift','Saat buka shift, kasir menghitung modal awal di laci.']],
+     what:'Membuka dan menutup shift beserta hitung uang di laci.',
+     steps:['Awal tugas: ketuk <b>Buka shift</b> dan isi kas awal di laci.','Untuk belanja kecil, ketuk <b>Catat kas keluar</b>.','Akhir tugas: ketuk <b>Tutup shift</b> dan hitung uang per pecahan.','Jika ada selisih dengan kas seharusnya, tulis alasannya.'],
+     tip:'Penjualan tunai tidak bisa dilakukan sebelum shift dibuka, jadi setiap rupiah masuk ke shift yang benar.'},
+    {g:'Menu kasir',n:'Sistem',ic:'gear',shots:[['kasir-sistem','Pengaturan printer struk Bluetooth dan ukuran kertas.']],
+     what:'Menyambungkan printer struk dan pengaturan tablet.',
+     steps:['Nyalakan printer thermal Bluetooth.','Ketuk <b>Cari ulang</b>, lalu pilih printer yang ditemukan.','Pilih ukuran kertas 58 mm atau 80 mm.','Ketuk <b>Tes cetak</b> untuk memastikan.'],
+     tip:'Aktifkan cetak otomatis dan sambung ulang otomatis supaya kasir tidak perlu mengatur ulang tiap hari.'}
+  ]},
+  player:{ name:'Halaman Booking', frame:'phone', menus:[
+    {g:'Alur pelanggan',n:'Pilih jadwal',ic:'cal',shots:[['player-venue','Halaman venue: foto, alamat, harga, dan pilihan tanggal.'],['player-pilih','Slot yang dipilih berwarna biru, total harga tampil di bawah.']],
+     what:'Pelanggan membuka link venue dan memilih lapangan serta jam.',
+     steps:['Pelanggan membuka link booking venue Anda.','Pilih tanggal di deretan hari.','Ketuk slot yang masih kosong. Bisa pilih beberapa jam atau lapangan sekaligus.','Ketuk <b>Lanjut Isi Data</b>.'],
+     tip:'Bagikan link ini di bio Instagram, Google Maps, atau grup WhatsApp pelanggan.'},
+    {g:'Alur pelanggan',n:'Isi data',ic:'form',shots:[['player-data','Pelanggan mengisi nama, WhatsApp, dan memilih DP atau lunas.']],
+     what:'Pelanggan mengisi nama dan nomor WhatsApp.',
+     steps:['Isi nama lengkap dan nomor WhatsApp.','Pilih <b>Bayar DP 50%</b> atau <b>Bayar Lunas</b>.','Baca kebijakan pembatalan dan centang persetujuan.','Ketuk <b>Lanjut bayar</b>.'],
+     tip:'Tidak perlu membuat akun atau password.'},
+    {g:'Alur pelanggan',n:'Bayar',ic:'pay',shots:[['player-bayar','Hitung mundur 15 menit, QRIS venue, dan nominal dengan kode unik.']],
+     what:'Pelanggan membayar lewat QRIS venue dan mengunggah buktinya.',
+     steps:['Scan QRIS dengan m-banking atau e-wallet apa saja.','Transfer tepat sesuai nominal, termasuk 3 digit kode unik.','Ketuk <b>Sudah Transfer? Unggah Bukti Bayar</b> dan pilih tangkapan layar.'],
+     tip:'Slot ditahan 15 menit untuk pelanggan selama membayar, jadi tidak bisa diambil orang lain.'},
+    {g:'Alur pelanggan',n:'Status & check-in',ic:'qr',shots:[['player-status-1','Progres booking yang diperbarui otomatis.']],
+     what:'Pelanggan memantau status booking dan mendapat QR untuk check-in.',
+     steps:['Pelanggan menerima link status lewat WhatsApp.','Halaman menampilkan progres: slot ditahan, bukti dikirim, diverifikasi venue, check-in.','Setelah disetujui, muncul <b>QR check-in</b> untuk ditunjukkan ke kasir.','Jika perlu batal, pelanggan melihat dulu berapa refund yang didapat.'],
+     tip:'Pelanggan tidak perlu menelepon venue untuk menanyakan apakah booking sudah dikonfirmasi.'},
+    {g:'Alur pelanggan',n:'Tagihan member',ic:'bill',badge:'Medium',shots:[['player-tagihan','Tagihan perpanjangan member: jadwal, total, dan QRIS.']],
+     what:'Member tetap membayar perpanjangan lewat link tagihan.',
+     steps:['Member menerima link tagihan lewat WhatsApp.','Lihat daftar jadwal dan total yang harus dibayar.','Bayar via QRIS, lalu ketuk <b>Saya sudah bayar · unggah bukti</b>.'],
+     tip:'Tidak perlu menagih member satu per satu lewat chat.'}
+  ]}
+};
+
+const list = document.getElementById('mlist'), det = document.getElementById('detail');
+let app = 'owner', idx = 0, shotIdx = 0;
+
+function frame(kind, s, label){
+  const img = '<img src="img/'+s[0]+'.jpg" alt="'+s[1].replace(/"/g,'&quot;')+'">';
+  let inner;
+  if(kind==='browser') inner = '<div class="browser"><div class="bar"><i></i><i></i><i></i><span>'+label+'</span></div><div'+(s[2]?' class="tall"':'')+'>'+img+'</div></div>';
+  else if(kind==='tablet') inner = '<div class="tablet">'+img+'</div>';
+  else inner = '<div class="phone">'+img+'</div>';
+  return '<button class="zoom" data-src="img/'+s[0]+'.jpg" aria-label="Perbesar gambar">'+inner+'</button>';
+}
+function renderList(){
+  const a = APPS[app]; let g = null, h = '';
+  a.menus.forEach((m,i)=>{
+    if(m.g!==g){ g=m.g; h+='<div class="g">'+g+'</div>'; }
+    h+='<button class="mitem" data-i="'+i+'"'+(i===idx?' aria-current="true"':'')+'>'+svg(m.ic)+'<span>'+m.n+'</span>'+(m.badge?'<span class="badge'+(m.own?' own':'')+'">'+m.badge+'</span>':'')+'</button>';
+  });
+  list.innerHTML = h;
+}
+function renderDetail(anim){
+  const a = APPS[app], m = a.menus[idx], prev = a.menus[idx-1], next = a.menus[idx+1];
+  const s = m.shots[shotIdx] || m.shots[0];
+  const kind = s[0].startsWith('owner-') ? 'browser' : a.frame;
+  const thumbs = m.shots.length>1 ? '<div class="thumbs" role="group" aria-label="Pilih gambar">'+m.shots.map((x,i)=>'<button data-shot="'+i+'" aria-pressed="'+(i===shotIdx)+'">Gambar '+(i+1)+'</button>').join('')+'</div>' : '';
+  const steps = '<div class="d-label">Cara pakai</div><ol class="steps">'+m.steps.map(t=>'<li><span>'+t+'</span></li>').join('')+'</ol>';
+  const tip = '<div class="tip"><b>Tips</b><span>'+m.tip+'</span></div>';
+  let body;
+  if(kind==='phone'){
+    body = '<div class="shots split"><div class="shot-frame">'+frame(kind,s,'')+'</div><div style="display:grid;gap:16px;align-content:start;min-width:0">'+thumbs+'<p class="cap">'+s[1]+'</p>'+steps+tip+'</div></div>';
+  } else {
+    body = '<div class="shots"><div class="shot-frame">'+frame(kind,s,a.name+' · '+m.n)+'</div>'+thumbs+'<p class="cap">'+s[1]+' Klik gambar untuk memperbesar.</p></div>'+
+      '<div class="d-body"><div>'+steps+'</div><div>'+tip+'</div></div>';
+  }
+  det.innerHTML =
+    '<div class="d-top"><div class="d-crumb">'+a.name+' › '+m.g+'</div>'+
+    '<div class="d-title"><span class="ic">'+svg(m.ic)+'</span><h3>'+m.n+'</h3>'+(m.badge?'<span class="badge'+(m.own?' own':'')+'">'+(m.own?'Khusus pemilik':'Paket '+m.badge)+'</span>':'')+'</div>'+
+    '<p class="d-what">'+m.what+'</p></div>'+ body +
+    '<div class="d-nav"><button data-go="-1"'+(prev?'':' disabled')+'>← '+(prev?prev.n:'')+'</button><button data-go="1"'+(next?'':' disabled')+'>'+(next?next.n:'')+' →</button></div>';
+  if(anim){ det.classList.remove('swap'); void det.offsetWidth; det.classList.add('swap'); }
+}
+function select(i, anim){ idx=i; shotIdx=0; renderList(); renderDetail(anim); }
+
+list.addEventListener('click', e=>{ const b=e.target.closest('.mitem'); if(b) select(+b.dataset.i, true); });
+det.addEventListener('click', e=>{
+  const sh=e.target.closest('[data-shot]'); if(sh){ shotIdx=+sh.dataset.shot; renderDetail(false); return; }
+  const b=e.target.closest('[data-go]'); if(!b) return; select(idx+ +b.dataset.go, true);
+  if(det.getBoundingClientRect().top<0) det.scrollIntoView({behavior:'smooth',block:'start'});
+});
+document.querySelectorAll('.app').forEach(b=>b.addEventListener('click',()=>{
+  app=b.dataset.app; document.querySelectorAll('.app').forEach(x=>x.setAttribute('aria-pressed', String(x===b))); select(0,true);
+}));
+
+/* lightbox */
+const lb=document.getElementById('lb'), lbImg=document.getElementById('lb-img');
+document.addEventListener('click', e=>{
+  const z=e.target.closest('.zoom'); if(z){ lbImg.src=z.dataset.src; lbImg.alt=''; lb.hidden=false; document.getElementById('lb-close').focus(); return; }
+  if(!lb.hidden && (e.target===lb || e.target.id==='lb-close' || e.target===lbImg)) lb.hidden=true;
+});
+document.addEventListener('keydown', e=>{ if(e.key==='Escape') lb.hidden=true; });
+
+select(0,false);
+})();
+</script>
