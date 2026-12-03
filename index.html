@@ -1,3 +1,10 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1E3A8A">
+<meta name="description" content="Panduan pakai Venora Sports menu demi menu: Backoffice, aplikasi kasir tablet, dan halaman booking pelanggan.">
 <title>Panduan Venora Sports</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -179,15 +186,73 @@ footer{padding-block:36px;color:var(--muted);font-size:.9rem;border-top:1px soli
   .guard{grid-template-columns:1fr 1fr}
 }
 @media (max-width:640px){
-  .apps,.plans,.guard,.start,.start-shots{grid-template-columns:1fr}
-  section{padding-block:48px}
+  body{font-size:16px}
+  .plans,.guard,.start,.start-shots{grid-template-columns:1fr}
+  section{padding-block:44px}
+  .sec-head{margin-bottom:22px}
   .d-top,.d-body > div,.d-nav,.shots{padding-left:16px;padding-right:16px}
-  .stage{padding-bottom:20px}
-  .stage .tablet{position:static;width:80%;margin:-30px 0 0 -4%}
-  .stage .phone{width:30%}
+  .d-top{padding-top:18px}
+  .d-title h3{font-size:1.3rem}
+  .d-title .ic{width:36px;height:36px}
+  .d-what{font-size:1rem}
+  .shot-frame .tall{max-height:none}
+
+  /* hero: laptop besar + HP menumpang di pojok, tablet disembunyikan supaya tidak berantakan */
+  .hero{padding-top:calc(env(safe-area-inset-top,0px) + 2rem);padding-bottom:2.5rem}
+  .hero-grid{gap:28px}
+  .brand{margin-bottom:18px}
+  .hero p{font-size:1rem}
+  .howto{gap:6px;margin-top:18px}
+  .howto span{padding:6px 10px;font-size:.85rem}
+  .stage{padding:0 16% 28px 0}
+  .stage .tablet{display:none}
+  .stage .phone{width:30%;right:0;bottom:0}
+
+  /* pilih aplikasi: tiga tab ringkas sejajar */
+  .apps{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .app{padding:12px 10px;gap:4px;border-radius:12px;text-align:center;justify-items:center}
+  .app p,.app .who{display:none}
+  .app h3{font-size:.95rem}
+  .app .dev{font-size:.7rem;font-weight:600;line-height:1.3}
+
+  .start div{padding:16px}
+  .plan{padding:20px}
+  .pilot{padding:20px}
+  .pilot .big{font-size:1.9rem}
+  details{padding:14px 16px}
 }
+
+/* daftar menu di HP: bar chip menempel di atas layar saat membaca */
+@media (max-width:900px){
+  .explorer{margin-top:16px;gap:12px}
+  .mlist{position:sticky;top:0;z-index:5;margin-inline:-16px;border-radius:0;border-inline:0;padding:10px 16px;scroll-padding-inline:16px;scrollbar-width:none;box-shadow:0 6px 14px -10px rgba(15,23,42,.35);-webkit-overflow-scrolling:touch}
+  .mlist::-webkit-scrollbar{display:none}
+  .mitem{padding:9px 14px;border-radius:999px;font-size:.9rem;min-height:40px}
+  .swipe-hint{display:block}
+  .thumbs button{padding:9px 14px;min-height:40px}
+  .d-nav button{padding:11px 14px;min-height:44px}
+}
+
+/* label "Perbesar" di setiap screenshot */
+.zoom{position:relative}
+.zoom::after{content:"Ketuk untuk perbesar";position:absolute;left:50%;bottom:14px;transform:translateX(-50%);background:rgba(15,23,42,.78);color:#fff;font-size:.72rem;font-weight:700;padding:5px 11px;border-radius:999px;white-space:nowrap;pointer-events:none}
+@media (hover:hover){.zoom::after{opacity:0;transition:opacity .15s}.zoom:hover::after{opacity:1}}
+.swipe-hint{display:none;font-size:.82rem;color:var(--muted);margin-top:14px}
+@media (max-width:900px){.swipe-hint{display:block}}
+
+/* lightbox: ketuk gambar untuk zoom, geser untuk melihat bagian lain */
+.lb{overflow:auto;overscroll-behavior:contain}
+.lb img{margin:auto}
+.lb.big{place-items:start;cursor:zoom-out}
+.lb.big img{max-width:none;max-height:none;width:min(1600px,250vw);cursor:zoom-out}
+.lb:not(.big) img{cursor:zoom-in}
+.lb-hint{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);transform:translateX(-50%);background:#fff;color:#18181B;border-radius:999px;padding:7px 14px;font-size:.8rem;font-weight:700;white-space:nowrap;pointer-events:none}
+.lb button{position:fixed}
 @media (prefers-reduced-motion:no-preference){.detail.swap{animation:fade .25s ease}@keyframes fade{from{opacity:.4;transform:translateY(4px)}}}
+[hidden]{display:none!important}
 </style>
+</head>
+<body>
 
 <header class="hero">
   <div class="wrap hero-grid">
@@ -238,6 +303,7 @@ footer{padding-block:36px;color:var(--muted);font-size:.9rem;border-top:1px soli
     </button>
   </div>
 
+  <p class="swipe-hint">Geser deretan menu di bawah ke samping untuk melihat menu lainnya.</p>
   <div class="explorer">
     <nav class="mlist" id="mlist" aria-label="Daftar menu"></nav>
     <article class="detail" id="detail" aria-live="polite"></article>
@@ -338,7 +404,7 @@ footer{padding-block:36px;color:var(--muted);font-size:.9rem;border-top:1px soli
 
 <footer><div class="wrap">Venora Sports · Panduan pengguna untuk calon mitra venue · Desember 2026 · Data pada screenshot adalah contoh dari venue demo.</div></footer>
 
-<div class="lb" id="lb" hidden><img id="lb-img" alt=""><button type="button" id="lb-close">Tutup</button></div>
+<div class="lb" id="lb" hidden><img id="lb-img" alt=""><button type="button" id="lb-close">Tutup</button><span class="lb-hint" id="lb-hint">Ketuk gambar untuk zoom</span></div>
 
 <script>
 (function(){
@@ -540,24 +606,43 @@ function renderDetail(anim){
 }
 function select(i, anim){ idx=i; shotIdx=0; renderList(); renderDetail(anim); }
 
-list.addEventListener('click', e=>{ const b=e.target.closest('.mitem'); if(b) select(+b.dataset.i, true); });
+/* chip aktif digeser ke tengah; detail dibawa ke atas, tepat di bawah bar menu yang menempel */
+function focusActive(){
+  const cur = list.querySelector('[aria-current="true"]');
+  if(cur && list.scrollWidth>list.clientWidth) list.scrollTo({left: cur.offsetLeft - (list.clientWidth-cur.offsetWidth)/2, behavior:'smooth'});
+  const barH = getComputedStyle(list).position==='sticky' && list.scrollWidth>list.clientWidth ? list.offsetHeight : 0;
+  const top = det.getBoundingClientRect().top - barH - 8;
+  if(top<0 || (barH && top>innerHeight*0.6)) window.scrollBy({top, behavior:'smooth'});
+}
+list.addEventListener('click', e=>{ const b=e.target.closest('.mitem'); if(b){ select(+b.dataset.i, true); focusActive(); } });
 det.addEventListener('click', e=>{
   const sh=e.target.closest('[data-shot]'); if(sh){ shotIdx=+sh.dataset.shot; renderDetail(false); return; }
-  const b=e.target.closest('[data-go]'); if(!b) return; select(idx+ +b.dataset.go, true);
-  if(det.getBoundingClientRect().top<0) det.scrollIntoView({behavior:'smooth',block:'start'});
+  const b=e.target.closest('[data-go]'); if(!b) return; select(idx+ +b.dataset.go, true); focusActive();
 });
 document.querySelectorAll('.app').forEach(b=>b.addEventListener('click',()=>{
-  app=b.dataset.app; document.querySelectorAll('.app').forEach(x=>x.setAttribute('aria-pressed', String(x===b))); select(0,true);
+  app=b.dataset.app; document.querySelectorAll('.app').forEach(x=>x.setAttribute('aria-pressed', String(x===b))); select(0,true); list.scrollLeft=0;
 }));
 
-/* lightbox */
-const lb=document.getElementById('lb'), lbImg=document.getElementById('lb-img');
+/* lightbox: ketuk gambar = zoom/kembali; ketuk area gelap atau Tutup = keluar */
+const lb=document.getElementById('lb'), lbImg=document.getElementById('lb-img'), lbHint=document.getElementById('lb-hint');
+function closeLb(){ lb.hidden=true; lb.classList.remove('big'); document.documentElement.style.overflow=''; }
+function setBig(on){ lb.classList.toggle('big', on); lbHint.textContent = on ? 'Geser untuk melihat bagian lain · ketuk untuk kecilkan' : 'Ketuk gambar untuk zoom'; }
 document.addEventListener('click', e=>{
-  const z=e.target.closest('.zoom'); if(z){ lbImg.src=z.dataset.src; lbImg.alt=''; lb.hidden=false; document.getElementById('lb-close').focus(); return; }
-  if(!lb.hidden && (e.target===lb || e.target.id==='lb-close' || e.target===lbImg)) lb.hidden=true;
+  const z=e.target.closest('.zoom');
+  if(z){ lbImg.src=z.dataset.src; lbImg.alt=''; setBig(false); lb.hidden=false; lb.scrollTo(0,0); document.documentElement.style.overflow='hidden'; document.getElementById('lb-close').focus(); return; }
+  if(lb.hidden) return;
+  if(e.target===lbImg){
+    const r=lbImg.getBoundingClientRect(), fx=(e.clientX-r.left)/r.width, fy=(e.clientY-r.top)/r.height;
+    const big=!lb.classList.contains('big'); setBig(big);
+    if(big) requestAnimationFrame(()=>lb.scrollTo(fx*lb.scrollWidth-lb.clientWidth/2, fy*lb.scrollHeight-lb.clientHeight/2));
+    return;
+  }
+  if(e.target===lb || e.target.id==='lb-close') closeLb();
 });
-document.addEventListener('keydown', e=>{ if(e.key==='Escape') lb.hidden=true; });
+document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeLb(); });
 
 select(0,false);
 })();
 </script>
+</body>
+</html>
