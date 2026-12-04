@@ -146,6 +146,24 @@ ol.steps li::before{content:counter(s);width:28px;height:28px;border-radius:50%;
 .guard div{border-top:3px solid var(--primary);padding-top:12px;display:grid;gap:6px;align-content:start}
 .guard p{color:var(--muted);font-size:.95rem}
 
+/* hak akses */
+.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:22px}
+.roles div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;gap:6px;align-content:start}
+.roles .tag{font-family:var(--mono);font-weight:600;color:var(--primary);font-size:.85rem}
+.roles p{color:var(--muted);font-size:.95rem}
+.matrix-wrap{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow-x:auto}
+.matrix{width:100%;border-collapse:collapse;font-size:.95rem;min-width:560px}
+.matrix th,.matrix td{padding:11px 16px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.matrix thead th{background:var(--sunk);font-size:.85rem;position:sticky;top:0}
+.matrix th:not(:first-child),.matrix td:not(:first-child){text-align:center;width:16%}
+.matrix tbody tr:last-child td{border-bottom:0}
+.matrix .grp td{background:var(--sunk);font-weight:700;font-size:.8rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.matrix .y{color:var(--ok);font-weight:800}
+.matrix .n{color:var(--muted)}
+.matrix .c{font-size:.82rem;font-weight:600;color:var(--warn)}
+.matrix .m{font-size:.82rem;color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px;font-size:.88rem;color:var(--muted)}
+
 .plans{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .plan{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px;display:grid;gap:12px;align-content:start}
 .plan.hi{border:2px solid var(--primary)}
@@ -184,10 +202,16 @@ footer{padding-block:36px;color:var(--muted);font-size:.9rem;border-top:1px soli
   .d-body > div + div{border-left:0;border-top:1px solid var(--line)}
   .start{grid-template-columns:1fr 1fr}
   .guard{grid-template-columns:1fr 1fr}
+  .roles{grid-template-columns:1fr}
 }
 @media (max-width:640px){
   body{font-size:16px}
-  .plans,.guard,.start,.start-shots{grid-template-columns:1fr}
+  .plans,.guard,.start,.start-shots,.roles{grid-template-columns:1fr}
+  .matrix{min-width:0;font-size:.85rem}
+  .matrix th,.matrix td{padding:9px 6px}
+  .matrix th:first-child,.matrix td:first-child{padding-left:12px}
+  .matrix th:not(:first-child),.matrix td:not(:first-child){width:19%}
+  .matrix .c,.matrix .m{font-size:.7rem;line-height:1.3}
   section{padding-block:44px}
   .sec-head{margin-bottom:22px}
   .d-top,.d-body > div,.d-nav,.shots{padding-left:16px;padding-right:16px}
@@ -331,6 +355,61 @@ footer{padding-block:36px;color:var(--muted);font-size:.9rem;border-top:1px soli
       <button class="zoom" data-src="img/kasir-onboarding.jpg"><div class="tablet"><img src="img/kasir-onboarding.jpg" alt="Pendaftaran tablet kasir" loading="lazy" width="1600" height="1125"></div></button>
       <figcaption>Tablet kasir bisa didaftarkan langsung oleh pemilik, atau disambungkan dengan kode dari Backoffice.</figcaption>
     </figure>
+  </div>
+</div></section>
+
+<section id="akses"><div class="wrap">
+  <div class="sec-head">
+    <span class="eyebrow">Hak akses</span>
+    <h2>Owner, Admin, dan Kasir: siapa boleh apa</h2>
+    <p>Setiap staf yang diundang diberi satu peran. Peran menentukan aplikasi yang dipakai dan menu yang bisa dibuka.</p>
+  </div>
+  <div class="roles">
+    <div><span class="tag">Owner</span><h3>Pemilik bisnis</h3><p>Akun yang mendaftarkan venue. Bisa melakukan semua hal, dan satu-satunya yang mengatur staf, tablet, langganan, serta siapa yang boleh memberi PIN persetujuan. Satu akun Owner bisa mengelola beberapa venue.</p></div>
+    <div><span class="tag">Admin</span><h3>Pengelola harian</h3><p>Manajer atau staf kepercayaan. Masuk Backoffice dengan OTP WhatsApp dan bisa memakai semua menu kecuali Staf & perangkat dan Paket & langganan. Bersama Owner, Admin disebut <b>pengelola</b> dan bisa memberi PIN persetujuan di tablet.</p></div>
+    <div><span class="tag">Kasir</span><h3>Petugas meja depan</h3><p>Hanya memakai aplikasi Venora Kasir di tablet yang sudah didaftarkan, masuk dengan PIN 6 digit. Tidak bisa membuka Backoffice. Diskon, void, dan kas keluar di atas batas butuh PIN pengelola, dan verifikasi pembayaran hanya jika diizinkan Owner.</p></div>
+  </div>
+  <div class="matrix-wrap">
+    <table class="matrix">
+      <thead><tr><th scope="col">Yang bisa dilakukan</th><th scope="col">Owner</th><th scope="col">Admin</th><th scope="col">Kasir</th></tr></thead>
+      <tbody>
+        <tr class="grp"><td colspan="4">Masuk</td></tr>
+        <tr><td>Masuk Backoffice dengan OTP WhatsApp</td><td class="y">✓</td><td class="y">✓</td><td class="n">–</td></tr>
+        <tr><td>Masuk tablet kasir dengan PIN 6 digit</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+        <tr class="grp"><td colspan="4">Operasional harian</td></tr>
+        <tr><td>Lihat jadwal lapangan</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+        <tr><td>Buat booking walk-in / WA, blokir slot, check-in, pindah jadwal, batalkan</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+        <tr><td>Verifikasi bukti transfer QRIS</td><td class="y">✓</td><td class="y">✓</td><td class="c">Jika diizinkan</td></tr>
+        <tr><td>Ubah nominal refund atau tandai refund selesai</td><td class="y">✓</td><td class="y">✓</td><td class="c">Dengan PIN</td></tr>
+        <tr><td>Open bill, jual produk, sewa alat, cetak struk</td><td class="m">Di tablet</td><td class="m">Di tablet</td><td class="y">✓</td></tr>
+        <tr><td>Beri diskon atau void transaksi</td><td class="m">Di tablet</td><td class="m">Di tablet</td><td class="c">Dengan PIN</td></tr>
+        <tr><td>Kelola Member</td><td class="y">✓</td><td class="y">✓</td><td class="n">–</td></tr>
+        <tr><td>Atur produk, stok, dan alat sewa</td><td class="y">✓</td><td class="y">✓</td><td class="n">–</td></tr>
+        <tr class="grp"><td colspan="4">Uang & kontrol</td></tr>
+        <tr><td>Buka, tutup, dan serah terima shift</td><td class="m">Di tablet</td><td class="m">Di tablet</td><td class="y">✓</td></tr>
+        <tr><td>Ambil kas keluar dari laci</td><td class="m">Di tablet</td><td class="m">Di tablet</td><td class="c">Sampai batas</td></tr>
+        <tr><td>Beri PIN untuk kas keluar di atas batas per transaksi</td><td class="y">✓</td><td class="c">Jika diizinkan</td><td class="n">–</td></tr>
+        <tr><td>Beri PIN saat total kas keluar per shift terlewati</td><td class="y">✓</td><td class="n">–</td><td class="n">–</td></tr>
+        <tr><td>Beri PIN untuk diskon, void, dan refund</td><td class="y">✓</td><td class="y">✓</td><td class="n">–</td></tr>
+        <tr><td>Tinjau selisih kas tiap shift</td><td class="y">✓</td><td class="y">✓</td><td class="n">–</td></tr>
+        <tr><td>Dashboard, Laporan Harian, dan Feed Aktivitas</td><td class="y">✓</td><td class="y">✓</td><td class="n">–</td></tr>
+        <tr class="grp"><td colspan="4">Pengaturan</td></tr>
+        <tr><td>Venue, lapangan, harga, DP, pembatalan, QRIS</td><td class="y">✓</td><td class="y">✓</td><td class="n">–</td></tr>
+        <tr><td>Batas kas keluar kasir</td><td class="y">✓</td><td class="y">✓</td><td class="n">–</td></tr>
+        <tr><td>Pilih siapa yang boleh memberi PIN</td><td class="y">✓</td><td class="n">–</td><td class="n">–</td></tr>
+        <tr><td>Undang staf, ubah peran, reset PIN, nonaktifkan</td><td class="y">✓</td><td class="n">–</td><td class="n">–</td></tr>
+        <tr><td>Hubungkan dan cabut tablet kasir</td><td class="y">✓</td><td class="n">–</td><td class="n">–</td></tr>
+        <tr><td>Paket & langganan</td><td class="y">✓</td><td class="n">–</td><td class="n">–</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="legend">
+    <span><b style="color:var(--ok)">✓</b> Bisa</span>
+    <span>– Tidak bisa</span>
+    <span><b>Di tablet</b> Bisa, tapi lewat tablet kasir dengan PIN sendiri, bukan dari Backoffice</span>
+    <span><b style="color:var(--warn)">Jika diizinkan</b> Diatur Owner per orang</span>
+    <span><b style="color:var(--warn)">Dengan PIN</b> Perlu PIN Owner atau Admin di tablet</span>
+    <span><b style="color:var(--warn)">Sampai batas</b> Di atas batas dari Pengaturan › Kasir & kas perlu PIN pengelola</span>
   </div>
 </div></section>
 
