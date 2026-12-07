@@ -163,6 +163,9 @@ ol.steps li::before{content:counter(s);width:28px;height:28px;border-radius:50%;
 .matrix .c{font-size:.82rem;font-weight:600;color:var(--warn)}
 .matrix .m{font-size:.82rem;color:var(--muted)}
 .legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px;font-size:.88rem;color:var(--muted)}
+.akses-h{margin:30px 0 6px;font-size:1.15rem}
+.akses-p{color:var(--muted);margin-bottom:12px;max-width:70ch}
+.matrix-wrap+.akses-h{margin-top:34px}
 
 .plans{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .plan{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px;display:grid;gap:12px;align-content:start}
@@ -369,47 +372,79 @@ footer{padding-block:36px;color:var(--muted);font-size:.9rem;border-top:1px soli
     <div><span class="tag">Admin</span><h3>Pengelola harian</h3><p>Manajer atau staf kepercayaan. Masuk Backoffice dengan OTP WhatsApp dan bisa memakai semua menu kecuali Staf & perangkat dan Paket & langganan. Bersama Owner, Admin disebut <b>pengelola</b> dan bisa memberi PIN persetujuan di tablet.</p></div>
     <div><span class="tag">Kasir</span><h3>Petugas meja depan</h3><p>Hanya memakai aplikasi Venora Kasir di tablet yang sudah didaftarkan, masuk dengan PIN 6 digit. Tidak bisa membuka Backoffice. Diskon, void, dan kas keluar di atas batas butuh PIN pengelola, dan verifikasi pembayaran hanya jika diizinkan Owner.</p></div>
   </div>
+  <h3 class="akses-h">Di aplikasi Venora Kasir (tablet)</h3>
+  <p class="akses-p">Kasir, Admin, dan Owner masuk dengan PIN 6 digit di tablet yang sudah didaftarkan. Menunya sama untuk semua peran; bedanya, Admin dan Owner tidak perlu minta PIN pengelola untuk diskon, void, dan refund.</p>
   <div class="matrix-wrap">
     <table class="matrix">
-      <thead><tr><th scope="col">Yang bisa dilakukan</th><th scope="col">Owner</th><th scope="col">Admin</th><th scope="col">Kasir</th></tr></thead>
+      <thead><tr><th scope="col">Yang bisa dilakukan di tablet</th><th scope="col">Kasir</th><th scope="col">Admin</th><th scope="col">Owner</th></tr></thead>
       <tbody>
-        <tr class="grp"><td colspan="4">Masuk</td></tr>
-        <tr><td>Masuk Backoffice dengan OTP WhatsApp</td><td class="y">✓</td><td class="y">✓</td><td class="n">–</td></tr>
-        <tr><td>Masuk tablet kasir dengan PIN 6 digit</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
-        <tr class="grp"><td colspan="4">Operasional harian</td></tr>
+        <tr class="grp"><td colspan="4">Jadwal & booking</td></tr>
         <tr><td>Lihat jadwal lapangan</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
-        <tr><td>Buat booking walk-in / WA, blokir slot, check-in, pindah jadwal, batalkan</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
-        <tr><td>Verifikasi bukti transfer QRIS</td><td class="y">✓</td><td class="y">✓</td><td class="c">Jika diizinkan</td></tr>
-        <tr><td>Ubah nominal refund atau tandai refund selesai</td><td class="y">✓</td><td class="y">✓</td><td class="c">Dengan PIN</td></tr>
-        <tr><td>Open bill, jual produk, sewa alat, cetak struk</td><td class="m">Di tablet</td><td class="m">Di tablet</td><td class="y">✓</td></tr>
-        <tr><td>Beri diskon atau void transaksi</td><td class="m">Di tablet</td><td class="m">Di tablet</td><td class="c">Dengan PIN</td></tr>
-        <tr><td>Kelola Member</td><td class="y">✓</td><td class="y">✓</td><td class="n">–</td></tr>
-        <tr><td>Atur produk, stok, dan alat sewa</td><td class="y">✓</td><td class="y">✓</td><td class="n">–</td></tr>
-        <tr class="grp"><td colspan="4">Uang & kontrol</td></tr>
-        <tr><td>Buka, tutup, dan serah terima shift</td><td class="m">Di tablet</td><td class="m">Di tablet</td><td class="y">✓</td></tr>
-        <tr><td>Ambil kas keluar dari laci</td><td class="m">Di tablet</td><td class="m">Di tablet</td><td class="c">Sampai batas</td></tr>
-        <tr><td>Beri PIN untuk kas keluar di atas batas per transaksi</td><td class="y">✓</td><td class="c">Jika diizinkan</td><td class="n">–</td></tr>
-        <tr><td>Beri PIN saat total kas keluar per shift terlewati</td><td class="y">✓</td><td class="n">–</td><td class="n">–</td></tr>
-        <tr><td>Beri PIN untuk diskon, void, dan refund</td><td class="y">✓</td><td class="y">✓</td><td class="n">–</td></tr>
-        <tr><td>Tinjau selisih kas tiap shift</td><td class="y">✓</td><td class="y">✓</td><td class="n">–</td></tr>
-        <tr><td>Dashboard, Laporan Harian, dan Feed Aktivitas</td><td class="y">✓</td><td class="y">✓</td><td class="n">–</td></tr>
-        <tr class="grp"><td colspan="4">Pengaturan</td></tr>
-        <tr><td>Venue, lapangan, harga, DP, pembatalan, QRIS</td><td class="y">✓</td><td class="y">✓</td><td class="n">–</td></tr>
-        <tr><td>Batas kas keluar kasir</td><td class="y">✓</td><td class="y">✓</td><td class="n">–</td></tr>
-        <tr><td>Pilih siapa yang boleh memberi PIN</td><td class="y">✓</td><td class="n">–</td><td class="n">–</td></tr>
-        <tr><td>Undang staf, ubah peran, reset PIN, nonaktifkan</td><td class="y">✓</td><td class="n">–</td><td class="n">–</td></tr>
-        <tr><td>Hubungkan dan cabut tablet kasir</td><td class="y">✓</td><td class="n">–</td><td class="n">–</td></tr>
-        <tr><td>Paket & langganan</td><td class="y">✓</td><td class="n">–</td><td class="n">–</td></tr>
+        <tr><td>Buat booking walk-in / WA, blokir slot</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+        <tr><td>Check-in (scan QR), pindah jadwal, batalkan, selesaikan booking</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+        <tr><td>Ubah batas waktu bayar booking WA</td><td class="c">Dengan PIN</td><td class="y">✓</td><td class="y">✓</td></tr>
+        <tr class="grp"><td colspan="4">Pembayaran booking</td></tr>
+        <tr><td>Terima DP atau pelunasan (tunai / QRIS di tempat)</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+        <tr><td>Verifikasi bukti transfer QRIS</td><td class="c">Jika diizinkan</td><td class="y">✓</td><td class="y">✓</td></tr>
+        <tr><td>Ubah nominal refund atau tandai refund selesai</td><td class="c">Dengan PIN</td><td class="y">✓</td><td class="y">✓</td></tr>
+        <tr class="grp"><td colspan="4">Kasir & penjualan</td></tr>
+        <tr><td>Open bill, jual produk, sewa alat, cetak struk</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+        <tr><td>Beri diskon tagihan</td><td class="c">Dengan PIN</td><td class="y">✓</td><td class="y">✓</td></tr>
+        <tr><td>Hapus denda kerusakan alat sewa</td><td class="c">Dengan PIN</td><td class="y">✓</td><td class="y">✓</td></tr>
+        <tr><td>Void transaksi di Riwayat</td><td class="c">Dengan PIN</td><td class="y">✓</td><td class="y">✓</td></tr>
+        <tr class="grp"><td colspan="4">Shift & kas</td></tr>
+        <tr><td>Buka, tutup, dan serah terima shift</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+        <tr><td>Kas keluar sampai batas tanpa PIN</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+        <tr><td>Kas keluar di atas batas per transaksi</td><td class="c">Dengan PIN</td><td class="c">Dengan PIN</td><td class="c">Dengan PIN</td></tr>
+        <tr><td>Kas keluar saat total per shift terlewati</td><td class="c">PIN Owner</td><td class="c">PIN Owner</td><td class="c">PIN Owner</td></tr>
+        <tr class="grp"><td colspan="4">Memberi PIN persetujuan</td></tr>
+        <tr><td>Untuk diskon, void, refund, denda alat, batas waktu bayar</td><td class="n">–</td><td class="y">✓</td><td class="y">✓</td></tr>
+        <tr><td>Untuk kas keluar di atas batas per transaksi</td><td class="n">–</td><td class="c">Jika diizinkan</td><td class="y">✓</td></tr>
+        <tr><td>Untuk kas keluar saat total per shift terlewati</td><td class="n">–</td><td class="n">–</td><td class="y">✓</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="akses-h">Di Backoffice (web & HP)</h3>
+  <p class="akses-p">Hanya Admin dan Owner yang bisa masuk Backoffice, dengan OTP WhatsApp. Kasir tidak punya akses Backoffice.</p>
+  <div class="matrix-wrap">
+    <table class="matrix">
+      <thead><tr><th scope="col">Menu Backoffice</th><th scope="col">Admin</th><th scope="col">Owner</th></tr></thead>
+      <tbody>
+        <tr class="grp"><td colspan="3">Utama</td></tr>
+        <tr><td>Dashboard</td><td class="y">✓</td><td class="y">✓</td></tr>
+        <tr><td>Jadwal: buat booking, blokir slot, check-in, pindah jadwal, batalkan</td><td class="y">✓</td><td class="y">✓</td></tr>
+        <tr><td>Verifikasi Pembayaran (booking web & tagihan member)</td><td class="y">✓</td><td class="y">✓</td></tr>
+        <tr><td>Perlu Refund: ubah nominal, tandai selesai</td><td class="y">✓</td><td class="y">✓</td></tr>
+        <tr><td>Booking: daftar, riwayat pembayaran, jejak perubahan</td><td class="y">✓</td><td class="y">✓</td></tr>
+        <tr><td>Member: jadwal tetap, tagihan, setujui bukti bayar</td><td class="y">✓</td><td class="y">✓</td></tr>
+        <tr class="grp"><td colspan="3">Operasional</td></tr>
+        <tr><td>Produk & Stok: tambah produk, stok masuk, stok opname</td><td class="y">✓</td><td class="y">✓</td></tr>
+        <tr><td>Alat Sewa: jenis, unit, status rusak / perbaikan</td><td class="y">✓</td><td class="y">✓</td></tr>
+        <tr><td>Shift & Kas: riwayat shift, kas keluar, tinjau selisih kas</td><td class="y">✓</td><td class="y">✓</td></tr>
+        <tr class="grp"><td colspan="3">Laporan</td></tr>
+        <tr><td>Laporan Harian dan ekspor QRIS (CSV)</td><td class="y">✓</td><td class="y">✓</td></tr>
+        <tr><td>Feed Aktivitas</td><td class="y">✓</td><td class="y">✓</td></tr>
+        <tr class="grp"><td colspan="3">Pengaturan</td></tr>
+        <tr><td>Venue & lapangan, hari libur</td><td class="y">✓</td><td class="y">✓</td></tr>
+        <tr><td>Harga, DP & pembatalan</td><td class="y">✓</td><td class="y">✓</td></tr>
+        <tr><td>Pembayaran QRIS</td><td class="y">✓</td><td class="y">✓</td></tr>
+        <tr><td>Kasir & kas: batas kas keluar, foto struk, ringkasan harian</td><td class="y">✓</td><td class="y">✓</td></tr>
+        <tr><td>Pilih siapa yang boleh memberi PIN kas keluar</td><td class="n">–</td><td class="y">✓</td></tr>
+        <tr><td>Staf & perangkat: undang staf, ubah peran, reset PIN, hubungkan / cabut tablet</td><td class="n">–</td><td class="y">✓</td></tr>
+        <tr><td>Paket & langganan</td><td class="n">–</td><td class="y">✓</td></tr>
+        <tr class="grp"><td colspan="3">Hanya di tablet</td></tr>
+        <tr><td>Open bill, jual produk, diskon, void, buka / tutup shift, kas keluar</td><td class="m">Di tablet</td><td class="m">Di tablet</td></tr>
       </tbody>
     </table>
   </div>
   <div class="legend">
     <span><b style="color:var(--ok)">✓</b> Bisa</span>
     <span>– Tidak bisa</span>
-    <span><b>Di tablet</b> Bisa, tapi lewat tablet kasir dengan PIN sendiri, bukan dari Backoffice</span>
-    <span><b style="color:var(--warn)">Jika diizinkan</b> Diatur Owner per orang</span>
     <span><b style="color:var(--warn)">Dengan PIN</b> Perlu PIN Owner atau Admin di tablet</span>
-    <span><b style="color:var(--warn)">Sampai batas</b> Di atas batas dari Pengaturan › Kasir & kas perlu PIN pengelola</span>
+    <span><b style="color:var(--warn)">PIN Owner</b> Hanya PIN Owner yang diterima</span>
+    <span><b style="color:var(--warn)">Jika diizinkan</b> Diatur Owner di Pengaturan</span>
+    <span><b>Di tablet</b> Tidak ada di Backoffice; masuk tablet kasir dengan PIN sendiri</span>
   </div>
 </div></section>
 
